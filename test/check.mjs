@@ -2,6 +2,22 @@ import { spawn } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+
+const CHROME_PATHS = [
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/opt/google/chrome/chrome',
+  '/snap/bin/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+];
+function chromePath() {
+  for (const p of CHROME_PATHS) if (existsSync(p)) return p;
+  throw new Error('no Chrome/Chromium at a known path');
+}
+
 
 const PORT = Number(process.env.PORT || 8123);
 const DBG = Number(process.env.DBG || 9333);
@@ -10,7 +26,7 @@ const OUT = resolve('test/out');
 const PROFILE = process.env.PROFILE || resolve('test/out/chrome-profile');
 
 const server = spawn(process.execPath, ['test/serve.mjs', 'app', String(PORT)], { stdio: 'ignore' });
-const chrome = spawn('google-chrome', [
+const chrome = spawn(chromePath(), [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--hide-scrollbars', '--force-device-scale-factor=1',
   '--remote-debugging-port=' + DBG,

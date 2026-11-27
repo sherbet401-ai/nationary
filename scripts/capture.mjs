@@ -28,7 +28,7 @@
  */
 
 import { createServer } from 'node:http';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
@@ -106,7 +106,7 @@ function parseArgs(argv) {
   const out = {
     app: 'app',
     out: 'screenshots',
-    chrome: process.env.CHROME_PATH || '',
+    chrome: '',
     repeat: 1,
     selfTest: false,
     keepTemp: false,
@@ -243,14 +243,24 @@ class CDP {
   close() { try { this.ws.close(); } catch {} }
 }
 
+const CHROME_PATHS = [
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/opt/google/chrome/chrome',
+  '/snap/bin/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+];
+
+// The browser is found at a fixed, known path (or given with --chrome <path>),
+// never by running a name looked up on PATH.
 function chromeBinary(preferred) {
-  const candidates = [preferred, process.env.CHROME_PATH, 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'chrome'].filter(Boolean);
+  const candidates = [preferred, ...CHROME_PATHS].filter(Boolean);
   for (const c of candidates) {
-    if (c.includes('/')) { if (existsSync(c)) return c; continue; }
-    const which = spawnSync('sh', ['-c', 'command -v ' + c], { encoding: 'utf8' });
-    if (which.status === 0 && which.stdout.trim()) return which.stdout.trim();
+    if (c.includes('/') && existsSync(c)) return c;
   }
-  throw new Error('no Chrome/Chromium found; pass --chrome <path> or set CHROME_PATH');
+  throw new Error('no Chrome/Chromium at a known path; pass --chrome <path>');
 }
 
 async function launchChrome(binary, profileDir) {

@@ -5,7 +5,22 @@
 //
 //   node test/data-render.mjs
 import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+
+const CHROME_PATHS = [
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/opt/google/chrome/chrome',
+  '/snap/bin/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+];
+function chromePath() {
+  for (const p of CHROME_PATHS) if (existsSync(p)) return p;
+  throw new Error('no Chrome/Chromium at a known path');
+}
+
 import { setTimeout as delay } from 'node:timers/promises';
 
 const PORT = Number(process.env.PORT || 8571);
@@ -19,7 +34,7 @@ const byIso = new Map(data.countries.map((c) => [c.iso3, c]));
 const labelToKey = new Map(Object.entries(inds).map(([k, v]) => [v.label, k]));
 
 const server = spawn(process.execPath, ['test/serve.mjs', 'app', String(PORT)], { stdio: 'ignore' });
-const chrome = spawn('google-chrome', [
+const chrome = spawn(chromePath(), [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--remote-debugging-port=' + DBG,
   '--user-data-dir=/tmp/data-render-' + process.pid,
