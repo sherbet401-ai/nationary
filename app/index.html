@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nationary — the world in sourced numbers</title>
+<meta name="description" content="Nationary is an offline almanac of national statistics: population, output, land, health. Every figure names its indicator, its year and its source.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121a1c'/%3E%3Crect x='7' y='7' width='7' height='7' fill='%23f3eee3'/%3E%3Crect x='18' y='7' width='7' height='7' fill='%23f3eee3'/%3E%3Crect x='7' y='18' width='7' height='7' fill='%23f3eee3'/%3E%3Crect x='18' y='18' width='7' height='7' fill='%23a8431a'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to the figures</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#/" aria-label="Nationary, home">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="8" height="8" rx="1.2"></rect>
+        <rect x="14.5" y="1.5" width="8" height="8" rx="1.2"></rect>
+        <rect x="1.5" y="14.5" width="8" height="8" rx="1.2"></rect>
+        <rect x="14.5" y="14.5" width="8" height="8" rx="1.2" class="brand__mark--live"></rect>
+      </svg>
+      <span class="brand__word">nationary</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#/" data-nav="home">Overview</a>
+      <a href="#/rankings" data-nav="rankings">Rankings</a>
+      <a href="#/compare" data-nav="compare">Compare</a>
+      <a href="#/method" data-nav="method">Method</a>
+    </nav>
+
+    <div class="search" id="search">
+      <label class="visually-hidden" for="q">Search countries by name or ISO code</label>
+      <div class="search__box">
+        <svg class="search__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.8 12.8 17 17"></path></svg>
+        <input id="q" class="search__input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Country or ISO code" role="combobox" aria-expanded="false"
+               aria-controls="search-results" aria-autocomplete="list" aria-describedby="search-hint">
+        <span id="search-hint" class="visually-hidden">Type a country name, ISO 2 or ISO 3 code. Use the arrow keys to pick a result and Enter to open it.</span>
+        <button class="search__clear" id="q-clear" type="button" hidden aria-label="Clear search">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"></path></svg>
+        </button>
+      </div>
+      <div class="search__results" id="search-results" role="listbox" aria-label="Country matches" hidden></div>
+      <p class="search__status visually-hidden" id="search-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1">
+  <noscript>
+    <div class="wrap">
+      <h1>Nationary needs JavaScript</h1>
+      <p>This almanac draws its tables and charts in the browser from local data files. Turn JavaScript on to read it.</p>
+    </div>
+  </noscript>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__col">
+      <p class="footer__brand">Nationary</p>
+      <p class="footer__note">An independent field guide to national statistics. Built as static files; it makes no network requests and holds no trackers.</p>
+    </div>
+    <nav class="footer__col" aria-label="Footer">
+      <a href="#/method">Sources and method</a>
+      <a href="#/rankings">All rankings</a>
+      <a href="#/compare">Compare countries</a>
+    </nav>
+    <div class="footer__col">
+      <p class="footer__note" id="data-stamp">Loading data stamp…</p>
+      <p class="footer__note">Code MIT licensed. Figures belong to their named publishers.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="router.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+<script src="capture.js" defer></script>
+</body>
+</html>

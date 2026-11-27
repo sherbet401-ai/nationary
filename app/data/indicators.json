@@ -1,0 +1,72 @@
+{
+  "population": {
+    "label": "Population",
+    "unit": "people",
+    "description": "Total population, de facto, at mid-year. World Bank staff estimates built from national censuses, vital registration and UN population data.",
+    "higherIsBetter": null,
+    "defaultYear": 2025
+  },
+  "gdp": {
+    "label": "GDP",
+    "unit": "current US$",
+    "description": "Gross domestic product at market prices, converted to US dollars at the year’s official exchange rate. Not adjusted for price differences between countries.",
+    "higherIsBetter": null,
+    "defaultYear": 2025
+  },
+  "gdpPerCapita": {
+    "label": "GDP per capita",
+    "unit": "current US$ per person",
+    "description": "GDP divided by mid-year population, in current US dollars. Average output per person, not household income.",
+    "higherIsBetter": true,
+    "defaultYear": 2025
+  },
+  "landArea": {
+    "label": "Land area",
+    "unit": "km²",
+    "description": "Land surface excluding inland water bodies, from FAO and national mapping sources.",
+    "higherIsBetter": null,
+    "defaultYear": 2024
+  },
+  "density": {
+    "label": "Population density",
+    "unit": "people per km²",
+    "description": "Mid-year population divided by land area in square kilometres.",
+    "higherIsBetter": null,
+    "defaultYear": 2024
+  },
+  "lifeExpectancy": {
+    "label": "Life expectancy at birth",
+    "unit": "years",
+    "description": "Years a newborn would live if today’s age-specific death rates stayed constant. Based on UN World Population Prospects.",
+    "higherIsBetter": true,
+    "defaultYear": 2024
+  },
+  "fertility": {
+    "label": "Fertility rate",
+    "unit": "births per woman",
+    "description": "Children a woman would bear over her lifetime at current age-specific fertility rates. Based on UN World Population Prospects.",
+    "higherIsBetter": null,
+    "defaultYear": 2024
+  },
+  "urbanShare": {
+    "label": "Urban population",
+    "unit": "% of total population",
+    "description": "Share of the population living in areas classified as urban under national definitions, which differ between countries.",
+    "higherIsBetter": null,
+    "defaultYear": 2025
+  },
+  "unemployment": {
+    "label": "Unemployment",
+    "unit": "% of labour force",
+    "description": "Share of the labour force without work, available for and seeking it. ILO modelled estimate: comparable across countries, but not a national headline figure.",
+    "higherIsBetter": false,
+    "defaultYear": 2025
+  },
+  "co2PerCapita": {
+    "label": "CO₂ emissions per person",
+    "unit": "t CO₂e per person",
+    "description": "Carbon dioxide from fossil fuel combustion and industrial processes, divided by population, on IPCC AR5 accounting.",
+    "higherIsBetter": false,
+    "defaultYear": 2024
+  }
+}

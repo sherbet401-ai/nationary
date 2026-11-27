@@ -1,0 +1,28 @@
+# The program's output directories (MAKEFUN_OUTPUT_DIR=out)
+out/
+out2/
+/output/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local environment and secrets: nothing here is committed or read by the site
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# Local scratch, never part of the entry: the downloaded competition kit, this run's
+# working data and scripts, the Chrome profile and captures the test harness leaves behind
+.kitdl/
+.work/
+.selftest/
+test/out/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
